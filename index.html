@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="timer-container">
+        <h1 id="display">25:00</h1>
+        <div class="button-group">
+        <button id="start">start</button>
+        <button id="pause">pause</button>
+        <button id="reset">reset</button>
+    </div>
+    <div class = "sound-group">
+        <select id="sounds" name="sounds">
+            <option value="rain">Rain</option>
+            <option value="whiteNoise">White noise</option>
+            <option value="nature">Nature</option>
+        </select>
+    </div>
+
+    <div class="volume-group">
+        <label for="volume">Volume</label>
+        <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
+    </div>
+    <div class="stats-group">
+        <p>Sessions Today: <span id="session-count">0</span></p>
+    </div>
+
+
+    </div>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>

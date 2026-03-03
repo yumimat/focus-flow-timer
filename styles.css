@@ -1,0 +1,160 @@
+/* { border: 1px solid red; }  */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Google Sans', sans-serif;
+    /* A beautiful, deep gradient that works for all moods */
+    background: url('https://images.pexels.com/photos/701337/pexels-photo-701337.jpeg') no-repeat center center/cover;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+.timer-container {
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 3rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    color: white;
+    width: 320px; /* Fixed width keeps everything aligned */
+}
+
+#display {
+    font-size: 5rem;
+    margin: 0 0 1rem 0;
+    font-weight: 200; /* Thin text looks more premium */
+}
+
+button {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05); /* Makes the button grow 5% when hovered */
+    transition: transform 0.2s ease-in-out;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column; /* Stacks buttons vertically */
+    align-items: center;    /* Centers them */
+    gap: 10px;              /* Consistent space between them */
+    width: 100%;
+}
+
+.button-group button {
+    font-size: 1.1rem; /* Adjust this number to your liking */
+    font-weight: 500;  /* Makes the text a bit clearer */
+    letter-spacing: 1px; /* Gives it a modern, spaced-out look */
+    width: 220px;           /* Set one exact width for EVERYTHING */
+    height: 45px;           /* Set one exact height for EVERYTHING */
+    margin: 0;              /* Remove messy default margins */
+    box-sizing: border-box;
+}
+
+
+.volume-group {
+    display: flex;
+    flex-direction: column; /* Puts the label on top of the slider */
+    align-items: center;
+    gap: 10px; /* Space between label and slider */
+    padding: 15px;
+}
+
+.sound-group {
+    gap: 10px; /* Space between label and slider */
+    padding: 15px;
+}
+
+#sounds {
+    /* 1. Remove the default browser styling */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    /* 2. Glassmorphism Styling */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    width: 190px;
+    box-sizing: border-box; 
+    display: block; /* Ensures it behaves like a box */
+    margin: 10px auto; /* Centers it horizontally */
+    
+    /* 3. Spacing and Font */
+    padding: 10px 40px 10px 15px; /* Extra padding on right for a custom arrow */
+    font-size: 1rem;
+    cursor: pointer;
+    outline: none;
+    
+    /* 4. Background Image (Optional: Custom Arrow) */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 12px auto;
+}
+
+/* Style the options inside the dropdown */
+#sounds option {
+    background: #140d79; /* Dark background so text is readable */
+    color: white;
+}
+
+input[type="range"] {
+    cursor: pointer;
+    width: 150px; /* Makes the slider a nice, readable size */
+}
+
+.stats-group {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #fafbff; /* A soft gray so it doesn't distract from the timer */
+}
+
+#session-count {
+    color: #73d1c8; /* A nice "success" teal color */
+    font-weight: bold;
+}
+
+/* 1. Reset the body to handle the stack */
+body {
+    position: relative;
+    overflow: hidden;
+    z-index: 0; /* Creates a new stacking context */
+}
+
+/* Rain Mood: Darker, cooler colors */
+body.rain-mode {
+    background: url('https://images.pexels.com/photos/701337/pexels-photo-701337.jpeg') no-repeat center center/cover;;
+    /* We can add a simple CSS rain animation here */
+}
+
+/* Nature Mood: Earthy greens and yellows */
+body.nature-mode {
+    background: url('https://images.pexels.com/photos/11724620/pexels-photo-11724620.jpeg') no-repeat center center/cover;;
+}
+
+/* White Noise Mood: Neutral, soft grays */
+body.whiteNoise-mode {
+    background: url('https://images.pexels.com/photos/2387793/pexels-photo-2387793.jpeg') no-repeat center center/cover;;
+}
+
+
